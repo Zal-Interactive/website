@@ -73,7 +73,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="/docs/site_libs/quarto-html/quarto-syntax-highlighting-dark-5a1953863e1f72ef3b996ef827f01ca7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="/docs/site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="/docs/site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="/docs/site_libs/bootstrap/bootstrap-a2b15b2fabd44c354527a4d3d795efb5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="/docs/site_libs/bootstrap/bootstrap-8f634f6322eb9b24e48c4da0c14c2d90.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 
 
 <link rel="stylesheet" href="/docs/theme.css">
@@ -115,6 +115,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Bake new animation clips (<code>.anim</code> files) or FBX files for the target.</li>
 <li>Retarget between humanoid and generic characters, in any direction.</li>
 <li>Put full-body animation onto first-person arms, and move animation between two arms models.</li>
+<li>Move a weapon’s animation onto another weapon model, even one built from separate mesh parts without bones.</li>
 <li>Handle characters of different sizes. Hands and feet follow the source, so feet stay on the ground.</li>
 <li>Carry root motion over, so a walk still moves the character forward.</li>
 <li>Repeat a clip several times in one bake and keep its loop setting and animation events.</li>
@@ -126,7 +127,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="sec-what-it-can-t-do">What it can’t do</h2>
 <ul>
 <li>It only moves bones. Blend shapes (face shapes), material changes and custom animation curves aren’t baked.</li>
-<li>It doesn’t create a skeleton. Both models need bones inside a skinned mesh, or a humanoid avatar.</li>
+<li>It doesn’t create a skeleton. A model needs bones inside a skinned mesh, a humanoid avatar, or mesh parts that move as a whole, such as a gun whose magazine and bolt are separate objects.</li>
 <li>It doesn’t fix skinning. If the target’s mesh bends badly in its own animations, it bends badly here too.</li>
 <li>It can’t make two very different bodies match perfectly. A short-legged walk on a long-legged character can still slide a little. IK and offsets reduce this.</li>
 <li>Root motion only turns around the up axis. Leaning forward or sideways stays in the pose.</li>
@@ -936,7 +937,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>Under <strong>IK Offsets</strong> and <strong>Pole IK Offsets</strong>:</p>
 <ul>
-<li><strong>Right Hand Offset</strong> and <strong>Left Hand Offset:</strong> move a hand on the weapon, along the hand’s own axes.</li>
+<li><strong>Right Hand Offset</strong> and <strong>Left Hand Offset:</strong> move a hand on the weapon.</li>
+<li><strong>Hand Offset Space:</strong> the axes the hand offsets move along. <strong>Hand</strong> uses the hand’s own axes, so the offset turns with the hand. <strong>Weapon</strong> uses the target weapon’s axes, so the hand moves by the same amount on the weapon all through the clip. Use <strong>Weapon</strong> when the target weapon has its parts somewhere else than the source’s, such as a magazine well a little further forward.</li>
 <li><strong>Weapon Offset:</strong> moves the weapon, and both hands with it, along the target character’s axes.</li>
 <li><strong>Right Pole Offset</strong> and <strong>Left Pole Offset:</strong> move the point an elbow aims at, along the target character’s axes.</li>
 </ul>
@@ -1152,7 +1154,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="sec-models-and-skeletons" class="level2">
 <h2 class="anchored" data-anchor-id="sec-models-and-skeletons">Models and skeletons</h2>
 <ul>
-<li><strong>A model without a skinned mesh.</strong> The package reads bones from a skinned mesh, or from a humanoid avatar. A model with neither can’t be used, and the message says <code>Model has no SkinnedMeshRenderer and no valid avatar.</code></li>
+<li><strong>A model without a skinned mesh.</strong> The package reads bones from a skinned mesh, or from a humanoid avatar. A model with neither but with mesh objects, such as a gun built from separate parts, uses its objects as bones, and each part moves as a whole. Each part turns around its own pivot, so place the pivots where the parts hinge. A model with no mesh at all can’t be used, and the message says <code>Model has no SkinnedMeshRenderer, no valid avatar and no mesh parts.</code></li>
 <li><strong>A mesh object named like a bone.</strong> A mesh called <code>Mesh_hand_r</code> can end up in a hand chain, because chains are found by name. Rename the mesh objects in your 3D program and re-import the model. Then click <strong>Rebuild Rigs</strong> and <strong>Rebuild Mappings</strong>. You can also empty the chain with <strong>×</strong> and add its bones again with <strong>Add bone…</strong>.</li>
 <li><strong>A humanoid source with generic clips.</strong> A source that has a humanoid avatar only plays humanoid clips. A generic clip leaves it in a neutral pose. Set the clip file’s <strong>Animation Type</strong> to <strong>Humanoid</strong>, or the source model’s to <strong>Generic</strong>.</li>
 <li><strong>Bones on only one of the models.</strong> A chain without a partner on the other model gets no card. Its bones keep the pose you see in the preview. Add a card for them if they should move.</li>
