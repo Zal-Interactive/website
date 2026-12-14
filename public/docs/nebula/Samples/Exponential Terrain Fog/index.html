@@ -69,35 +69,35 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="view-a-terrain-relative-fog-layer" class="level1" data-section="Sample Guide">
-<h1 data-section="Sample Guide">View a terrain-relative fog layer</h1>
-<p>Open <code>Exponential Terrain Fog.unity</code> in the imported sample folder and enter Play mode. Nebula must already be enabled on the camera’s Universal Renderer.</p>
-<p>The fog layer follows the selected Terrain. Its full-density base is <code>2.5</code> world units above the terrain surface; density then falls to about 37% over the next <code>6</code> vertical units.</p>
+<section id="view-fog-that-follows-the-terrain" class="level1" data-section="Sample Guide">
+<h1 data-section="Sample Guide">View fog that follows the terrain</h1>
+<p>Open <code>Exponential Terrain Fog.unity</code> in the imported sample folder and enter Play mode. Nebula must already be enabled on the camera’s Universal Renderer; see Nebula’s main <code>Documentation.pdf</code>.</p>
+<p>The fog lies on the Terrain. It is densest on the ground, at <code>0.12</code> extinction per meter, and drops to about 37% over every <code>6</code> m above it, so the hills stick out of the fog while the valleys fill up.</p>
 <div class="doc-figure">
-<p><img src="/docs/nebula/Samples/Exponential%20Terrain%20Fog/images/terrain-result.png" class="img-fluid" style="width:500pt" alt="Exponential fog follows a real Unity Terrain in the sample."></p>
+<p><img src="/docs/nebula/Samples/Exponential%20Terrain%20Fog/images/terrain-result.png" class="img-fluid" style="width:500pt" alt="Fog lying on a Unity Terrain, with a tall pillar rising out of it."></p>
 <p>Figure 1</p>
 </div>
 <div style="page-break-after: always;"></div>
 </section>
-<section id="inspect-the-terrain-height-field" class="level1" data-section="Sample Guide">
-<h1 data-section="Sample Guide">Inspect the terrain height field</h1>
-<p>Exit Play mode and select <strong>Nebula Terrain Height Field</strong>. The <strong>Terrains</strong> list explicitly contains the scene’s Terrain, and <strong>Resolution</strong> is <strong>Resolution 512</strong>.</p>
+<section id="inspect-the-heightmap-fog" class="level1" data-section="Sample Guide">
+<h1 data-section="Sample Guide">Inspect the Heightmap Fog</h1>
+<p>Exit Play mode and select <strong>Heightmap Fog</strong>. Its <strong>Transform</strong> sets the box the fog covers: <strong>Position</strong> at the center of the 80 × 80 m Terrain and <strong>Scale</strong> <code>(80, 31, 80)</code>, which reaches from below the ground to above the tallest object.</p>
 <div class="doc-figure">
-<p><img src="/docs/nebula/Samples/Exponential%20Terrain%20Fog/images/terrain-provider.png" class="img-fluid" style="width:470pt" alt="The terrain provider with the assigned Terrain, resolution, coverage, and refresh controls outlined."></p>
+<p><img src="/docs/nebula/Samples/Exponential%20Terrain%20Fog/images/terrain-heightmap.png" class="img-fluid" style="width:400pt" alt="The Heightmap Fog GameObject with its Transform, Density, and Thickness outlined."></p>
 <p>Figure 2</p>
 </div>
-<p>The coverage readout reports a 512 × 512 field over an 80 × 80 world-unit area, about 2 MiB. The provider’s default for a newly added component is Resolution 1024.</p>
+<p><strong>Tagged</strong> is <strong>Default</strong>, the Terrain’s layer. <strong>Density</strong> sets the fog on the ground and <strong>Thickness</strong> how quickly it thins out above it. Raise <strong>Thickness</strong> for a deeper fog layer, or lower it to keep the fog close to the ground.</p>
+<p>The <strong>Height Reference Marker</strong> pillar is on the Default layer too, so the fog also lies on its top. Put objects that shouldn’t carry fog on another layer.</p>
 <div style="page-break-after: always;"></div>
 </section>
-<section id="change-the-layer-above-ground" class="level1" data-section="Sample Guide">
-<h1 data-section="Sample Guide">Change the layer above ground</h1>
-<p>Select <code>Profiles/Exponential Terrain Fog.asset</code>. In the height section, keep <strong>Height Profile &gt; Exponential</strong> and <strong>Height Reference &gt; Terrain</strong>. Change <strong>Fog Base Height</strong> to lift the full-density layer, or increase <strong>Attenuation Distance</strong> for a gentler falloff.</p>
+<section id="change-the-fogs-light" class="level1" data-section="Sample Guide">
+<h1 data-section="Sample Guide">Change the fog’s light</h1>
+<p>Select <strong>Global Fog Volume</strong>. Its profile, <code>Profiles/Exponential Terrain Fog.asset</code>, turns the fog on and sets <strong>Layer 1 Density</strong> to <code>0</code>, so only the Heightmap Fog adds fog.</p>
 <div class="doc-figure">
-<p><img src="/docs/nebula/Samples/Exponential%20Terrain%20Fog/images/terrain-profile.png" class="img-fluid" style="width:475pt" alt="Terrain-relative Volume Profile with its six height controls outlined."></p>
+<p><img src="/docs/nebula/Samples/Exponential%20Terrain%20Fog/images/terrain-profile.png" class="img-fluid" style="width:360pt" alt="The Volumetric Fog override of the sample's profile."></p>
 <p>Figure 3</p>
 </div>
-<p><strong>Outside Terrain &gt; Suppress Fog</strong> clears this contribution outside selected terrain and over holes. Choose <strong>Use World Height</strong> if the same profile should continue there using world height.</p>
-<p>Valid terrain excludes all fog below its surface, even with a negative base offset. For adjacent tiles, extend the provider’s Terrains list. Keep only one provider enabled and use axis-aligned, unscaled Terrain tiles.</p>
+<p><strong>Albedo</strong> gives the fog its cool blue color. <strong>Sun Intensity</strong>, <strong>Runtime Light Intensity</strong>, and <strong>Ambient Intensity</strong> are <code>1.15</code>, slightly brighter than the defaults. Change <strong>Albedo</strong> to recolor the fog, or lower <strong>Ambient Intensity</strong> for darker fog in the shade.</p>
 </section>
 
 </main>

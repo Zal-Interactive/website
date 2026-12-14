@@ -71,35 +71,42 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="compare-fog-with-the-scene" class="level1" data-section="Sample Guide">
 <h1 data-section="Sample Guide">Compare fog with the scene</h1>
-<p>Open <code>Nebula Demo.unity</code> in the imported <strong>Nebula Demo</strong> folder and enter Play mode. First complete the renderer setup in Nebula’s main <code>Documentation.pdf</code>; importing a sample does not add a renderer feature to your project.</p>
-<p>Click <strong>Next</strong> or <strong>Previous</strong> to change arrangements. Click <strong>FOG: ON</strong> to disable fog and compare the same scene; the button becomes <strong>FOG: OFF</strong>. Click it again to restore fog.</p>
+<p>Open <code>Nebula Demo.unity</code> in the imported <strong>Nebula Demo</strong> folder and enter Play mode. First complete the renderer setup in Nebula’s main <code>Documentation.pdf</code>; importing a sample doesn’t add the renderer feature to your project.</p>
+<p>Click <strong>Next</strong> or <strong>Previous</strong> to change arrangements. Click <strong>FOG: ON</strong> to turn the fog off and compare the same view; the button changes to <strong>FOG: OFF</strong>. Click it again to bring the fog back.</p>
 <div class="doc-figure">
-<p><img src="/docs/nebula/Samples/Demo/images/demo-controls.png" class="img-fluid" style="width:500pt" alt="Nebula Demo Game view with Previous, Fog, and Next buttons outlined."></p>
+<p><img src="/docs/nebula/Samples/Demo/images/demo-controls.png" class="img-fluid" style="width:500pt" alt="Nebula Demo Game view with the Previous, Fog, and Next buttons outlined."></p>
 <p>Figure 1</p>
 </div>
-<p>The keyboard equivalents are Left/Right or A/D, number keys 1-4, and F for fog. Non-selected arrangements are disabled during Play mode, so their lights do not spill into the selected example.</p>
-<p>The first arrangement, <strong>God Rays</strong>, uses a shadowed Spot light through ceiling slats. With fog off you still see the architecture; with fog on, the beam appears between the light and the receiving surfaces.</p>
-<p>The control script is <code>Scripts/NebulaDemoCameraSwitcher.cs</code> beside this sample scene. It changes viewpoints and creates runtime profile instances for the fog comparison.</p>
+<p>On the keyboard, use Left/Right or A/D, the number keys 1–3, and F for the fog. Each arrangement has its own <strong>Bounded Post-processing Volume</strong>, a local Volume whose profile is in the <code>Profiles</code> folder. Arrangements you aren’t viewing are disabled in Play mode, so their lights don’t spill into the one you’re viewing.</p>
+<p>The first arrangement, <strong>God Rays</strong>, shines a shadowed Spot Light through ceiling slats. With the fog off you only see where the light lands; with the fog on, the beam appears in the air between the light and the slats.</p>
+<p>The scene’s <strong>Surface Directional Light</strong> keeps the geometry readable but shouldn’t light the fog, so the God Rays and Dense Horror Fog profiles set <strong>Sun Intensity</strong> to <code>0</code>.</p>
 <div style="page-break-after: always;"></div>
 </section>
 <section id="compare-dense-fog" class="level1" data-section="Sample Guide">
 <h1 data-section="Sample Guide">Compare dense fog</h1>
-<p>Press <strong>2</strong> for <strong>Dense Horror Fog</strong>. Height attenuation and animated noise shape the haze between the lamps. Press <strong>F</strong> to compare how much distant geometry the fog obscures.</p>
+<p>Press <strong>2</strong> for <strong>Dense Horror Fog</strong>. Its profile sets <strong>Layer 1 Density</strong> to <code>0.135</code>, <strong>Layer 1 Base Height</strong> to <code>2</code>, and <strong>Layer 1 Height Falloff</strong> to <code>4</code>, so the fog is thickest along the street and thins out toward the rooftops. Press <strong>F</strong> to see how much of the street the fog hides.</p>
 <div class="doc-figure">
-<p><img src="/docs/nebula/Samples/Demo/images/demo-horror.png" class="img-fluid" style="width:480pt" alt="The Dense Horror Fog arrangement with the fog toggle highlighted."></p>
+<p><img src="/docs/nebula/Samples/Demo/images/demo-horror.png" class="img-fluid" style="width:500pt" alt="The Dense Horror Fog arrangement with the fog toggle outlined."></p>
 <p>Figure 2</p>
 </div>
+<p>The lamps are Point Lights without extra components, so they light the fog by default. They have no shadows, which keeps them cheap.</p>
 <div style="page-break-after: always;"></div>
 </section>
-<section id="inspect-lights-and-cookies" class="level1" data-section="Sample Guide">
-<h1 data-section="Sample Guide">Inspect lights and cookies</h1>
-<p>Press <strong>3</strong> for <strong>Lights and Shadows</strong>: from left to right, the scene shows directional shadows, a cyan Point light, a responsive shadowed Spot light, and a fog-only Spot light.</p>
-<p>Press <strong>4</strong> for <strong>Light Cookies</strong>. Two Spot-light cookies project a window grid and an organic pattern through fog and onto the receivers.</p>
+<section id="inspect-the-lights" class="level1" data-section="Sample Guide">
+<h1 data-section="Sample Guide">Inspect the lights</h1>
+<p>Press <strong>3</strong> for <strong>Lights and Shadows</strong>. From left to right:</p>
+<ul>
+<li><strong>Directional — Soft Shadows</strong> is the main light of this arrangement. Its profile sets <strong>Sun Intensity</strong> to <code>0.4</code>, and the blocks cast shadows into the fog.</li>
+<li><strong>Point — Cyan Range</strong> is a Point Light without shadows.</li>
+<li><strong>Spot — Responsive Shadows</strong> is a shadowed Spot Light whose occluder shadows the fog.</li>
+<li><strong>Spot — Fog Only</strong> has <strong>Rendering Layers</strong> set to <strong>Nothing</strong>. It lights no surfaces, but it still lights the fog.</li>
+</ul>
 <div class="doc-figure">
-<p><img src="/docs/nebula/Samples/Demo/images/demo-cookies.png" class="img-fluid" style="width:480pt" alt="Light Cookies arrangement showing two different projected patterns."></p>
+<p><img src="/docs/nebula/Samples/Demo/images/demo-lights.png" class="img-fluid" style="width:500pt" alt="The Lights and Shadows arrangement with a directional light, point light, shadowed spot, and fog-only spot."></p>
 <p>Figure 3</p>
 </div>
-<p>The shared surface Directional Light is excluded from Nebula. It keeps the geometry readable during comparisons without adding another fog-lighting contribution.</p>
+<p>The <strong>Camera-side Surface Fill</strong> light in the God Rays arrangement has a <strong>Volumetric Fog Light</strong> component set to <strong>Excluded</strong>: it lights the walls without adding fog in front of the camera.</p>
+<p>The control script is <code>Scripts/NebulaDemoCameraSwitcher.cs</code>. It moves the camera, turns the fog Volumes on and off, and calls <code>VolumetricFogHistory.RequestReset</code> after each change so the previous view’s fog doesn’t linger.</p>
 </section>
 
 </main>
