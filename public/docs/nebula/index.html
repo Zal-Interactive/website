@@ -338,6 +338,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Light Shadow Moment Resolution</strong> and <strong>Light Shadow Downsample Resolution:</strong> Resolutions of the copies of each light’s shadow map that the fog reads. Higher values follow smaller shadowed regions.</p>
 <p><strong>Light Shadow Filter:</strong> <strong>Exponential</strong> blends shadow edges softly; <strong>Regular</strong> keeps them harder.</p>
 <p><strong>Light Shadow Samples:</strong> <strong>Eight</strong> samples a light’s shadow eight times per froxel. <strong>Two</strong> is cheaper but shimmers more where shadows change along the view.</p>
+<p><strong>Async Compute:</strong> Runs the fog’s compute passes on the async compute queue where the platform supports it, so they overlap with other rendering. Turn it off to run them on the graphics queue, for example to profile them or on hardware where async compute is slower.</p>
 <div style="page-break-after: always;"></div>
 </section>
 </section>
@@ -424,7 +425,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="graphics-capabilities" class="level2">
 <h2 class="anchored" data-anchor-id="graphics-capabilities">Graphics capabilities</h2>
-<p>Nebula needs compute shaders and 3D render textures. When the device lacks either, Nebula logs <code>[VolumetricFog] Compute shaders or 3D render textures are not supported; volumetric fog is disabled.</code> and the camera renders without fog. Nebula uses async compute where the platform supports it.</p>
+<p>Nebula needs compute shaders and 3D render textures. When the device lacks either, Nebula logs <code>[VolumetricFog] Compute shaders or 3D render textures are not supported; volumetric fog is disabled.</code> and the camera renders without fog. Nebula uses async compute where the platform supports it, unless <strong>Async Compute</strong> is turned off in the renderer feature’s <strong>Quality</strong> settings.</p>
 </section>
 <section id="mobile-web-pc-and-consoles" class="level2">
 <h2 class="anchored" data-anchor-id="mobile-web-pc-and-consoles">Mobile, Web, PC, and consoles</h2>
